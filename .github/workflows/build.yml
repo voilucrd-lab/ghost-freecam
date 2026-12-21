@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       # QUAN TRONG: ghim dung NDK 28.2 (bản template chinh thuc cua LeviLauncher dung).
       # NDK mac dinh cua runner (30.x) qua moi nen build bi loi.
@@ -40,7 +40,7 @@ jobs:
           ls -la build-arm64-v8a/*.levipack build-arm64-v8a/*-package.zip
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ghost-freecam
           path: |
@@ -48,7 +48,7 @@ jobs:
             build-arm64-v8a/*-package.zip
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Ghost Freecam build ${{ github.run_number }}
